@@ -1,65 +1,20 @@
-# FaceMask Detection System — .gitignore
-
-# Python
 __pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.Python
-*.egg-info/
-dist/
-build/
-*.egg
-.eggs/
-
-# Virtual environments
+*.pyc
+.ipynb_checkpoints/
 .venv/
 venv/
-env/
-.conda/
-
-# Model weights (too large for git — use Git LFS or releases)
-models/*.h5
-models/*.pb
-models/*.tflite
-models/*.ckpt*
-models/variables/
-!models/face_detector.prototxt
-!models/.gitkeep
-
-# Dataset (too large for git)
-dataset/with_mask/
-dataset/without_mask/
-dataset/mask_weared_incorrect/
-downloads/
-!dataset/.gitkeep
-
-# Logs (auto-generated)
-logs/*.csv
-logs/*.json
-logs/screenshots/
-logs/training/
-!logs/.gitkeep
-
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb_checkpoints
-
-# IDE
 .vscode/
 .idea/
-*.swp
-*~
-
-# OS
 .DS_Store
-Thumbs.db
-desktop.ini
 
-# Secrets
-.env
-*.key
-kaggle.json
+# data is rebuilt with scripts/fetch_data.sh + scripts/build_dataset.py
+data/raw
+data/faces/
+# downloaded ImageNet weights
+weights
 
-# TensorBoard
-events.out.tfevents.*
+# training runs: only the final model is copied into models/
+runs/*/model.keras
+logs/
+logs_*.txt
+models/*_fp32.tflite
