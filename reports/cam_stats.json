@@ -1,0 +1,17 @@
+{
+ "with_mask": {
+  "n_correct": 813,
+  "lower_half_share_mean": 0.49288409948349,
+  "lower_half_share_median": 0.47660619020462036
+ },
+ "without_mask": {
+  "n_correct": 459,
+  "lower_half_share_mean": 0.8962878584861755,
+  "lower_half_share_median": 0.925620973110199
+ },
+ "mask_incorrect": {
+  "n_correct": 16,
+  "lower_half_share_mean": 0.7309895157814026,
+  "lower_half_share_median": 0.7244420051574707
+ }
+}

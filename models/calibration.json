@@ -1,0 +1,6 @@
+{
+  "temperature": 0.825,
+  "incorrect_bias": -3.9,
+  "fit_on": "val split",
+  "run": "mnv2_ft"
+}
