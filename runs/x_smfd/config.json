@@ -1,0 +1,23 @@
+{
+  "model": "mobilenetv2",
+  "alpha": 1.0,
+  "img_size": 128,
+  "num_classes": 2,
+  "sources": [
+    "smfd"
+  ],
+  "split_col": "split",
+  "head_epochs": 2,
+  "finetune_epochs": 6,
+  "train_from_block": 12,
+  "batch_size": 32,
+  "lr_head": 0.001,
+  "lr_finetune": 0.0002,
+  "weight_decay": 0.0001,
+  "label_smoothing": 0.05,
+  "class_weight": "sqrt_inv",
+  "seed": 42,
+  "train_minutes": 1.2,
+  "params": 2260546,
+  "best_val_bal_acc": 1.0
+}

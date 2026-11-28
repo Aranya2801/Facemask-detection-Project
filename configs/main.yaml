@@ -1,0 +1,18 @@
+# Final 3-class model (results in reports/RESULTS.md, run name "mnv2_ft")
+model: mobilenetv2
+alpha: 1.0
+img_size: 128
+num_classes: 3
+sources: [rmfd, smfd, fmd]
+split_col: split            # group-aware split; "split_random" reproduces the leaky setup
+
+head_epochs: 3              # backbone frozen
+finetune_epochs: 12
+train_from_block: 12        # unfreeze block_12 .. block_16 + Conv_1 (BN stays frozen)
+batch_size: 32
+lr_head: 1.0e-3
+lr_finetune: 2.0e-4         # cosine decay to 0 over fine-tuning
+weight_decay: 1.0e-4
+label_smoothing: 0.05
+class_weight: sqrt_inv      # none | inv | sqrt_inv ; mask_incorrect is ~3% of the data
+seed: 42
