@@ -1,36 +1,18 @@
-# FaceMask Detection System v2.0 — Dockerfile
-FROM python:3.9-slim
+FROM python:3.11-slim
 
-LABEL maintainer="Aranya2801"
-LABEL description="FaceMask Detection System v2.0"
-LABEL version="2.0.0"
-
-# System dependencies
-RUN apt-get update && apt-get install -y \
-    libglib2.0-0 \
-    libsm6 \
-    libxext6 \
-    libxrender-dev \
-    libgomp1 \
-    libgl1-mesa-glx \
-    libgstreamer1.0-0 \
-    v4l-utils \
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libgl1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-
-# Install Python deps
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt opencv-python-headless \
+    && pip uninstall -y opencv-python
 
-# Copy project
-COPY . .
+COPY facemask/ facemask/
+COPY app/ app/
+COPY models/ models/
+COPY detect.py .
 
-# Create dirs
-RUN mkdir -p logs/screenshots models dataset
-
-# Expose port
 EXPOSE 5000
-
-# Default: web server
-CMD ["python", "web/app.py", "--host", "0.0.0.0", "--port", "5000"]
+# pass a camera with --device /dev/video0, or an RTSP url via --source
+CMD ["python", "app/server.py", "--host", "0.0.0.0", "--port", "5000"]

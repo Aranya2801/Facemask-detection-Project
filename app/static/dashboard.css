@@ -176,43 +176,6 @@ body {
   background: rgba(0,255,136,.07); padding: 2px 6px; border-radius: 3px;
 }
 
-/* Demo animation box */
-.demo-box {
-  width: 200px; height: 150px; margin-top: 14px;
-  border: 1px solid var(--border2); border-radius: 6px;
-  position: relative; background: rgba(0,0,0,.3);
-  overflow: hidden;
-}
-.demo-face {
-  position: absolute;
-  width: 70px; height: 80px;
-  border: 2px solid var(--green);
-  border-radius: 4px;
-  top: 50%; left: 50%;
-  transform: translate(-50%,-50%);
-  animation: demoScan 3s ease-in-out infinite;
-}
-.demo-face::before {
-  content: 'MASK ON'; position: absolute;
-  bottom: -24px; left: 50%; transform: translateX(-50%);
-  font-family: var(--mono); font-size: 10px;
-  color: var(--green); white-space: nowrap;
-  letter-spacing: .1em;
-}
-.demo-face::after {
-  content: ''; position: absolute;
-  top: 0; left: 0; right: 0; height: 2px;
-  background: var(--green); opacity: .6;
-  animation: scanLine 2s linear infinite;
-}
-@keyframes demoScan {
-  0%,100% { border-color: var(--green); box-shadow: 0 0 10px rgba(0,255,136,.3); }
-  50%      { border-color: var(--red);   box-shadow: 0 0 10px rgba(255,59,92,.3); }
-}
-@keyframes scanLine {
-  from { top: 0; } to { top: 100%; }
-}
-
 /* HUD Overlay */
 .feed-hud {
   position: absolute; inset: 0; pointer-events: none;

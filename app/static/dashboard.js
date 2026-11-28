@@ -1,5 +1,5 @@
 /* ============================================================
-   FaceMask Detection System v2.0 — Dashboard JS
+   FaceMask dashboard - polls /api/stats and shows the MJPEG stream
    Real-time stats, chart, log, stream management
    ============================================================ */
 
@@ -246,55 +246,12 @@ function handleStreamError() {
   const offline = document.getElementById('feedOffline');
   if (img)     img.style.display     = 'none';
   if (offline) offline.classList.add('visible');
-  // Start demo mode
-  startDemoMode();
+  // no fake numbers when the server is down - the stats just stop updating
 }
 
 function handleStreamLoaded() {
   const offline = document.getElementById('feedOffline');
   if (offline) offline.classList.remove('visible');
-}
-
-let demoInterval = null;
-let demoStats    = { with_mask:0, without_mask:0, mask_incorrect:0, alerts:0 };
-
-function startDemoMode() {
-  if (demoInterval) return;
-  console.log('[SIMRAN] Demo mode: simulating detection events');
-
-  demoInterval = setInterval(() => {
-    if (STATE.streamPaused) return;
-
-    // Simulate detections
-    const rand = Math.random();
-    let label;
-    if (rand < 0.72)      label = 'with_mask';
-    else if (rand < 0.90) label = 'without_mask';
-    else                   label = 'mask_incorrect';
-
-    const conf = 0.85 + Math.random() * 0.14;
-
-    // Update state
-    demoStats[label]++;
-    if (label !== 'with_mask') demoStats.alerts++;
-    demoStats.fps = 24 + Math.random() * 10;
-
-    updateStats(demoStats);
-    addLogEntry(label, conf);
-
-    // Flash alert indicator
-    if (label !== 'with_mask' && STATE.alertsEnabled) {
-      flashAlert();
-    }
-
-  }, 1200);
-}
-
-function stopDemoMode() {
-  if (demoInterval) {
-    clearInterval(demoInterval);
-    demoInterval = null;
-  }
 }
 
 function flashAlert() {
@@ -313,7 +270,7 @@ async function pollStats() {
       data.recent_detections.forEach(d => addLogEntry(d.label, d.confidence));
     }
   } catch {
-    // Server not running — demo mode handles it
+    // server not reachable; keep the last values on screen
   }
 }
 
@@ -436,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Uptime ticker
   setInterval(updateUptime, 1000);
 
-  // API polling (falls back to demo mode)
+  // API polling
   pollStats();
   setInterval(pollStats, POLL_INTERVAL);
 
